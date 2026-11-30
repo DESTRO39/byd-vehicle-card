@@ -29,7 +29,7 @@ One file, no dependencies, built for phones.
   used, fuel cost, cost per 100 km, daily bar chart. Calculated by the card from
   Home Assistant history – no helpers needed.
 - Running cost per 100 km on electricity vs. fuel, warnings, map, your own extra entities.
-- English, Polish, German. Dark / light / auto. Visual editor.
+- English, Polish, German, Brazilian Portuguese. Dark / light / auto. Visual editor.
 
 Entities are found automatically from the integration's device. Nothing to map by hand.
 
