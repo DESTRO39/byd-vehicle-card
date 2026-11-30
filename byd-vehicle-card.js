@@ -71,6 +71,26 @@ const I18N = {
     w_steer: "Lenksystem", w_chargesys: "Ladesystem", no_device: "Kein BYD-Fahrzeug gefunden. hass-byd-vehicle installieren oder `device` setzen.",
     side_left: "Linke Seite", side_right: "Rechte Seite", seat_driver: "Fahrersitz", seat_pass: "Beifahrersitz", steering: "Lenkrad", h: "h", min: "min",
   },
+  "pt-BR": {
+    parked: "Estacionado", driving: "Dirigindo", charging: "Carregando", plugged: "Cabo conectado", offline: "Offline", awake: "Ligado",
+    locked: "Trancado", unlocked: "Destrancado", battery: "Bateria", fuel: "Combustível", range: "Autonomia", ev_range: "elétricos",
+    odometer: "Hodômetro", inside: "Interior", outside: "Exterior", all_closed: "Tudo fechado", updated: "Atualizado",
+    door_fl: "Porta dianteira esquerda", door_fr: "Porta dianteira direita", door_rl: "Porta traseira esquerda", door_rr: "Porta traseira direita",
+    sliding_door: "Porta deslizante", win_fl: "Vidro dianteiro esquerdo", win_fr: "Vidro dianteiro direito", win_rl: "Vidro traseiro esquerdo", win_rr: "Vidro traseiro direito",
+    trunk: "Porta-malas", hood: "Capô", sunroof: "Teto solar", sentry: "Modo sentinela", climate: "Climatização", climate_on: "Climatização ligada",
+    act_lock: "Trancar", act_unlock: "Destrancar", act_climate: "Clima", act_flash: "Piscar faróis", act_find: "Localizar", act_close_windows: "Fechar vidros",
+    act_open_windows: "Abrir vidros", act_open_trunk: "Abrir porta-malas", act_close_trunk: "Fechar porta-malas", act_refresh: "Atualizar", act_start_charging: "Carregar agora",
+    hold: "Segure para ativar", sent: "Comando enviado", failed: "Falha no comando",
+    charging_title: "Recarga", not_plugged: "Desconectado", plugged_idle: "Conectado – sem carregar", power: "Potência", to_full: "Até completar",
+    schedule: "Programação", schedule_off: "inativa", price_now: "Preço agora", full_charge: "Carregar até 100%", cheap: "barato", normal: "normal", expensive: "caro",
+    stats_title: "Viagens", today: "Hoje", week: "7 dias", month: "Mês", distance: "Distância", charged: "Recarregado", charge_cost: "Custo da recarga",
+    fuel_used: "Combustível usado", fuel_cost: "Custo do combustível", cost_100: "Custo / 100 km", ev_100: "100 km no elétrico", fuel_100: "100 km com combustível",
+    costs_title: "Custos de uso", tires: "Pneus", warnings: "Alertas", location: "Localização", no_data: "Ainda não há dados", more: "Mais",
+    w_tire: "Pressão dos pneus", w_abs: "ABS", w_srs: "Airbag", w_ect: "Temperatura do líquido de arrefecimento", w_svs: "Manutenção necessária", w_esp: "Controle de estabilidade",
+    w_eps: "Direção assistida", w_power_system: "Sistema de propulsão", w_leak: "Perda rápida de pressão do pneu", w_pwr: "Alerta de energia", w_brake: "Sistema de freios", w_oil: "Pressão do óleo",
+    w_steer: "Sistema de direção", w_chargesys: "Sistema de recarga", no_device: "Nenhum veículo BYD encontrado. Instale o hass-byd-vehicle ou defina `device`.",
+    side_left: "Lado esquerdo", side_right: "Lado direito", seat_driver: "Banco do motorista", seat_pass: "Banco do passageiro", steering: "Volante", h: "h", min: "min",
+  },
 };
 
 /* --------------------------------------------------------------- car art */
@@ -604,9 +624,9 @@ class BydVehicleCard extends HTMLElement {
     this._device = dev;
     const d = h.devices?.[dev];
     this._name = this._config.name || d?.name_by_user || d?.name || "BYD";
-    const lang = (h.locale?.language || h.language || "en").split("-")[0];
-    this._t = { ...I18N.en, ...(I18N[lang] || {}), ...(this._config.labels || {}) };
     this._lang = h.locale?.language || h.language || "en";
+    const dict = I18N[this._lang] || I18N[this._lang.split("-")[0]] || {}; // exact locale (pt-BR) first, then base language
+    this._t = { ...I18N.en, ...dict, ...(this._config.labels || {}) };
   }
 
   _signature() {
